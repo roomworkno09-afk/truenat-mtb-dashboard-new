@@ -1,0 +1,13 @@
+{
+  "name": "Truenat MTB Site Performance Analyzer",
+  "short_name": "Truenat MTB",
+  "description": "Local MTB test and site performance analysis",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fa",
+  "theme_color": "#123b5d",
+  "icons": [
+    {"src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}

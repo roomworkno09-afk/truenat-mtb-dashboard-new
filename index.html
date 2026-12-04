@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b5d">
+  <meta name="description" content="Truenat MTB site performance analyzer. Analyze MTB test volume, results, detection rate and site-wise laboratory performance.">
+  <title>Truenat MTB | Site Performance</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Truenat MTB dashboard home">
+      <span class="brand-mark">T</span>
+      <span><strong>Truenat Insights</strong><small>MTB Site Performance</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="privacy"><span class="privacy-dot"></span> Files stay on your device</span>
+      <button class="button button-quiet" id="installBtn" hidden>Install app</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">LABORATORY PERFORMANCE WORKSPACE</p>
+        <h1>MTB performance dashboard</h1>
+        <p class="intro-copy">Upload your AllTests report to review test volume, result status, detection rate and site-wise performance.</p>
+      </div>
+      <div class="intro-chip"><span class="chip-dot"></span> MTB analysis</div>
+    </section>
+
+    <section class="panel upload-panel" aria-labelledby="upload-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">STEP 01</p><h2 id="upload-title">Upload test report</h2></div>
+        <span class="file-types">CSV · XLS · XLSX</span>
+      </div>
+      <label class="dropzone" id="dropzone" for="fileInput">
+        <span class="upload-icon" aria-hidden="true">↑</span>
+        <strong>Choose an AllTests file</strong>
+        <span class="drop-copy">Tap to browse or drag and drop your report here</span>
+        <span class="button button-primary">Browse files</span>
+        <input id="fileInput" type="file" accept=".csv,.xls,.xlsx,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+      </label>
+      <div class="file-status" id="fileStatus" role="status">No report uploaded yet.</div>
+      <p class="helper">Required columns: <code>Lab_name</code>, <code>Profile_id</code>, <code>Test_status</code>, <code>Test_result</code>. Ct1, Ct2 and Ct3 are not used.</p>
+      <div class="error-message" id="errorMessage" role="alert" hidden></div>
+    </section>
+
+    <section class="dashboard hidden" id="dashboard">
+      <div class="dashboard-heading">
+        <div><p class="eyebrow">STEP 02</p><h2>MTB overview</h2><p class="muted" id="reportMeta">Report summary</p></div>
+        <button class="button button-outline" id="resetBtn">Upload another file</button>
+      </div>
+      <div class="metric-grid" id="metricGrid"></div>
+
+      <section class="panel results-panel">
+        <div class="section-heading"><div><p class="eyebrow">RESULT DISTRIBUTION</p><h2>MTB result breakdown</h2></div></div>
+        <div class="table-wrap"><table id="resultTable"></table></div>
+      </section>
+
+      <section class="panel sites-panel">
+        <div class="sites-heading">
+          <div><p class="eyebrow">SITE LEVEL ANALYSIS</p><h2>Site-wise performance</h2><p class="muted">Compare test volume, outcomes and performance across laboratories.</p></div>
+          <button class="button button-primary" id="exportBtn">↓ Export site summary</button>
+        </div>
+        <div class="table-tools">
+          <label class="searchbox"><span aria-hidden="true">⌕</span><input id="siteSearch" type="search" placeholder="Search site or lab name" autocomplete="off"></label>
+          <span class="muted" id="siteCount"></span>
+        </div>
+        <div class="table-wrap"><table id="siteTable"></table></div>
+        <p class="scroll-hint">On smaller screens, swipe the table horizontally to view all columns.</p>
+      </section>
+
+      <div class="definition-note">
+        <strong>Calculation definitions</strong>
+        <span>MTB detection rate = Detected ÷ Valid MTB tests × 100.</span>
+        <span>Valid-test rate = Valid ÷ Total MTB tests × 100.</span>
+        <span>Error counts include Test_status values beginning with “Error”. Indeterminate is counted separately.</span>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Truenat MTB Site Performance Analyzer</span>
+      <span>Local browser-based analysis · No report upload to a server</span>
+    </footer>
+  </main>
+</body>
+</html>
